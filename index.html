@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080a">
+<title>@hares1.ru</title>
+<meta name="description" content="Простой Java разработчик-самоучка на протяжение 3 лет">
+<link rel="stylesheet" href="assets/profile.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+<audio id="music" src="assets/music.mp3" loop preload="auto"></audio>
+<div class="petals" aria-hidden="true">
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span>
+</div>
+
+<main class="stage">
+    <section class="card" aria-labelledby="profile-name">
+        <div class="info">
+            <div class="portrait">
+                <img class="avatar" src="assets/avatar.png" alt="Аватар hares1.ru" width="96" height="96">
+                <img class="deco" src="assets/avatar-decoration.png" alt="" aria-hidden="true">
+            </div>
+
+            <div class="copy">
+                <h1 id="profile-name">
+                    <span class="hearts" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.6-4.7-9.4-9.1A5.5 5.5 0 0 1 12 6.4a5.5 5.5 0 0 1 9.4 5.5C19.6 16.3 12 21 12 21Z"/></svg>
+                        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.6-4.7-9.4-9.1A5.5 5.5 0 0 1 12 6.4a5.5 5.5 0 0 1 9.4 5.5C19.6 16.3 12 21 12 21Z"/></svg>
+                    </span>
+                    hares1.ru
+                    <span class="gem" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10l5 6-10 12L2 9l5-6Z"/></svg>
+                    </span>
+                </h1>
+                <p class="bio" id="bio"><span id="bio-text"></span><span class="caret" aria-hidden="true"></span></p>
+                <p class="meta">@mr_hares</p>
+            </div>
+        </div>
+
+        <div class="tiles">
+            <a class="tile" href="https://open.spotify.com/user/31oiudlvrkpk7sxbfi5nhmyjqscu?si=6ccf1cf4ae9c4c81" target="_blank" rel="noopener noreferrer">
+                <span class="tile-mark" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="2.02 2.02 19.98 19.98"><path fill="rgb(30, 215, 96)" d="M12.01 2.019c-5.495 0-9.991 4.496-9.991 9.991c0 5.494 4.496 9.99 9.991 9.99c5.494 0 9.99-4.496 9.99-9.99c0-5.495-4.446-9.991-9.99-9.991zm4.595 14.436c-.199.299-.549.4-.85.201c-2.349-1.45-5.296-1.75-8.793-.951c-.348.102-.648-.148-.748-.449c-.101-.35.149-.648.45-.749c3.795-.85 7.093-.499 9.69 1.1c.35.149.4.548.251.848zm1.2-2.747c-.251.349-.7.499-1.051.249c-2.697-1.646-6.792-2.148-9.939-1.148c-.398.101-.85-.1-.949-.498c-.101-.402.1-.852.499-.952c3.646-1.098 8.143-.548 11.239 1.351c.3.149.45.648.201.998zm.099-2.799c-3.197-1.897-8.542-2.097-11.59-1.146a.938.938 0 0 1-1.148-.6a.937.937 0 0 1 .599-1.151c3.547-1.049 9.392-.85 13.089 1.351c.449.249.599.849.349 1.298c-.25.35-.849.498-1.299.248z"></path></svg>
+                </span>
+                <span class="tile-text">
+                    <span class="tile-label">Spotify</span>
+                    <span class="tile-name">hares1.ru</span>
+                </span>
+                <span class="tile-arrow" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg>
+                </span>
+            </a>
+
+            <a class="tile" href="https://github.com/hares1ru" target="_blank" rel="noopener noreferrer">
+                <span class="tile-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.03 2C6.52 2 2.05 6.47 2.05 11.97c0 4.41 2.86 8.15 6.82 9.47.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.1-1.46-1.1-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.65.35-1.09.63-1.34-2.21-.25-4.54-1.11-4.54-4.93 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.83-2.33 4.68-4.55 4.92.36.31.68.92.68 1.85 0 1.33-.01 2.41-.01 2.74 0 .27.18.58.69.48a10 10 0 0 0 6.82-9.47C22 6.47 17.53 2 12.03 2Z"/></svg>
+                </span>
+                <span class="tile-text">
+                    <span class="tile-label">GitHub</span>
+                    <span class="tile-name">hares1.ru</span>
+                </span>
+                <span class="tile-arrow" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg>
+                </span>
+            </a>
+
+            <a class="tile" href="https://discord.com/users/1162007580592320532" target="_blank" rel="noopener noreferrer">
+                <span class="tile-mark" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="1.96 4.26 20.03 15.53"><path fill="rgb(88, 101, 242)" d="M14.82 4.26a10.14 10.14 0 0 0-.53 1.1a14.66 14.66 0 0 0-4.58 0a10.14 10.14 0 0 0-.53-1.1a16 16 0 0 0-4.13 1.3a17.33 17.33 0 0 0-3 11.59a16.6 16.6 0 0 0 5.07 2.59A12.89 12.89 0 0 0 8.23 18a9.65 9.65 0 0 1-1.71-.83a3.39 3.39 0 0 0 .42-.33a11.66 11.66 0 0 0 10.12 0q.21.18.42.33a10.84 10.84 0 0 1-1.71.84a12.41 12.41 0 0 0 1.08 1.78a16.44 16.44 0 0 0 5.06-2.59a17.22 17.22 0 0 0-3-11.59a16.09 16.09 0 0 0-4.09-1.35zM8.68 14.81a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.93 1.93 0 0 1 1.8 2a1.93 1.93 0 0 1-1.8 2zm6.64 0a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.92 1.92 0 0 1 1.8 2a1.92 1.92 0 0 1-1.8 2z"></path></svg>
+                </span>
+                <span class="tile-text">
+                    <span class="tile-label">Discord</span>
+                    <span class="tile-name">hares1.ru</span>
+                </span>
+                <span class="tile-arrow" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg>
+                </span>
+            </a>
+        </div>
+
+        <div class="player" id="player">
+            <div class="cover" aria-hidden="true">
+                <img src="assets/ab67616d0000aa542eb3f7d8c22bddf84387be62.webp" alt="">
+            </div>
+
+            <div class="track">
+                <div class="track-head">
+                    <span class="track-title">
+                        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                        Сейчас играет
+                    </span>
+                    <span class="track-time" id="time">0:00 / 0:00</span>
+                </div>
+                <div class="track-sub">Люди - Дайте танк(!)</div>
+                <input class="range" id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиция трека">
+            </div>
+
+            <div class="volume">
+                <button class="mute" id="mute" type="button" aria-label="Выключить звук">
+                    <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3l4-3.5v13L7 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Zm11.5-1.2a5.5 5.5 0 0 1 0 8.4v-1.7a3.9 3.9 0 0 0 0-5v-1.7Zm0-4a9.5 9.5 0 0 1 0 16.4v-1.7a7.9 7.9 0 0 0 0-13v-1.7Z"/></svg>
+                    <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3l4-3.5v13L7 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Zm10.7 1.3 1.4-1.4 2.2 2.2 2.2-2.2 1.4 1.4-2.2 2.2 2.2 2.2-1.4 1.4-2.2-2.2-2.2 2.2-1.4-1.4 2.2-2.2-2.2-2.2Z"/></svg>
+                </button>
+                <input class="range vol" id="volume" type="range" min="0" max="100" step="1" value="35" aria-label="Громкость">
+            </div>
+
+            <button class="play" id="play" type="button" aria-label="Включить музыку">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+        </div>
+
+        <div class="foot">
+            <span class="hint"><kbd>space</kbd> пауза</span>
+            <span class="hint"><kbd>m</kbd> звук</span>
+        </div>
+    </section>
+</main>
+
+<div class="enter" id="enter" role="button" tabindex="0" aria-label="Войти на страницу">
+    <div class="enter-title">click to enter...</div>
+    <div class="enter-hint">sound on</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+    var audio = document.getElementById('music');
+    var enter = document.getElementById('enter');
+    var player = document.getElementById('player');
+    var playBtn = document.getElementById('play');
+    var seek = document.getElementById('seek');
+    var volume = document.getElementById('volume');
+    var mute = document.getElementById('mute');
+    var time = document.getElementById('time');
+    var bioText = document.getElementById('bio-text');
+    var bio = document.getElementById('bio');
+    var clockEl = document.getElementById('clock');
+    var toastEl = document.getElementById('toast');
+    var entered = false;
+    var typed = false;
+    var toastTimer;
+
+    var phrase = 'Разработчик-самоучка';
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function typeBio() {
+        if (typed) return;
+        typed = true;
+        if (calm) {
+            bioText.textContent = phrase;
+            bio.classList.add('is-done');
+            return;
+        }
+        var i = 0;
+        (function step() {
+            i += 1;
+            bioText.textContent = phrase.slice(0, i);
+            if (i < phrase.length) {
+                window.setTimeout(step, 30 + Math.random() * 45);
+            } else {
+                bio.classList.add('is-done');
+            }
+        })();
+    }
+
+    function fmt(sec) {
+        if (!isFinite(sec) || sec < 0) return '--:--';
+        var m = Math.floor(sec / 60);
+        var s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function paint() {
+        var dur = audio.duration;
+        var pos = isFinite(dur) && dur > 0 ? (audio.currentTime / dur) * 100 : 0;
+        seek.value = pos;
+        seek.style.setProperty('--p', pos + '%');
+        time.textContent = fmt(audio.currentTime) + ' / ' + (isFinite(dur) && dur > 0 ? fmt(dur) : '--:--');
+    }
+
+    function paintVolume() {
+        var v = audio.muted ? 0 : audio.volume * 100;
+        volume.value = v;
+        volume.style.setProperty('--p', v + '%');
+        mute.classList.toggle('is-muted', audio.muted || audio.volume === 0);
+        mute.setAttribute('aria-label', mute.classList.contains('is-muted') ? 'Включить звук' : 'Выключить звук');
+    }
+
+    function setPlaying(state) {
+        player.classList.toggle('is-playing', state);
+        playBtn.setAttribute('aria-label', state ? 'Пауза' : 'Включить музыку');
+    }
+
+    function start() {
+        if (entered) return;
+        entered = true;
+        enter.classList.add('is-entered');
+        enter.setAttribute('tabindex', '-1');
+        window.setTimeout(function () { enter.style.display = 'none'; }, 750);
+        audio.volume = 0.15;
+        paintVolume();
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { setPlaying(false); });
+        window.setTimeout(typeBio, 480);
+    }
+
+    function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('is-on');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+            toastEl.classList.remove('is-on');
+        }, 1900);
+    }
+
+    function legacyCopy(text, okMessage) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-1000px';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var done = false;
+        try { done = document.execCommand('copy'); } catch (err) { done = false; }
+        document.body.removeChild(area);
+        showToast(done ? okMessage : 'Не удалось скопировать');
+    }
+
+    function copyText(text, okMessage) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+                showToast(okMessage);
+            }, function () {
+                legacyCopy(text, okMessage);
+            });
+        } else {
+            legacyCopy(text, okMessage);
+        }
+    }
+
+    function tick() {
+        var now = new Date();
+        var out;
+        try {
+            out = new Intl.DateTimeFormat('ru-RU', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false,
+                timeZone: 'Europe/Moscow'
+            }).format(now);
+        } catch (err) {
+            out = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+        }
+        clockEl.textContent = out;
+    }
+
+    var themes = [
+        { id: 'pink', label: 'розовый' },
+        { id: 'violet', label: 'сиреневый' },
+        { id: 'ice', label: 'ледяной' }
+    ];
+    var themeIndex = 0;
+
+    enter.addEventListener('click', start);
+    enter.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); }
+    });
+
+    playBtn.addEventListener('click', function () {
+        if (audio.paused) {
+            var p = audio.play();
+            if (p && p.catch) p.catch(function () {});
+        } else {
+            audio.pause();
+        }
+    });
+
+    audio.addEventListener('play', function () { setPlaying(true); });
+    audio.addEventListener('pause', function () { setPlaying(false); });
+    audio.addEventListener('loadedmetadata', paint);
+    audio.addEventListener('durationchange', paint);
+    audio.addEventListener('timeupdate', paint);
+
+    seek.addEventListener('input', function () {
+        if (isFinite(audio.duration)) {
+            audio.currentTime = (Number(seek.value) / 100) * audio.duration;
+        }
+        seek.style.setProperty('--p', seek.value + '%');
+    });
+
+    volume.addEventListener('input', function () {
+        audio.muted = false;
+        audio.volume = Number(volume.value) / 100;
+        paintVolume();
+    });
+
+    mute.addEventListener('click', function () {
+        audio.muted = !audio.muted;
+        paintVolume();
+    });
+
+    paintVolume();
+    paint();
+    tick();
+    window.setInterval(tick, 20000);
+
+    if (calm) {
+        bioText.textContent = phrase;
+        bio.classList.add('is-done');
+    }
+
+    window.addEventListener('keydown', function (e) {
+        if (!entered) return;
+        var tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'BUTTON') return;
+        if (e.key === ' ' || e.key === 'k') {
+            e.preventDefault();
+            playBtn.click();
+        } else if (e.key === 'm' || e.key === 'M' || e.key === 'ь' || e.key === 'Ь') {
+            e.preventDefault();
+            mute.click();
+        }
+    });
+})();
+</script>
+</body>
+</html>
