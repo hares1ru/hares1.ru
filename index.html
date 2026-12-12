@@ -7,6 +7,7 @@
 <title>@hares1.ru</title>
 <meta name="description" content="Простой Java разработчик-самоучка на протяжение 3 лет">
 <link rel="stylesheet" href="assets/profile.css">
+<link rel="shortcut icon" href="assets/avatar.png" type="image/x-icon">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -115,11 +116,6 @@
                 <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
             </button>
         </div>
-
-        <div class="foot">
-            <span class="hint"><kbd>space</kbd> пауза</span>
-            <span class="hint"><kbd>m</kbd> звук</span>
-        </div>
     </section>
 </main>
 
@@ -148,7 +144,7 @@
     var typed = false;
     var toastTimer;
 
-    var phrase = 'Разработчик-самоучка';
+    var phrase = 'Разработчик-самоучка. Пишу код на чистом упрямстве, кофе и паре сотен открытых вкладок.';
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function typeBio() {
