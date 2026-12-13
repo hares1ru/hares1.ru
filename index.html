@@ -46,18 +46,23 @@
         </div>
 
         <div class="tiles">
-            <a class="tile" href="https://open.spotify.com/user/31oiudlvrkpk7sxbfi5nhmyjqscu?si=6ccf1cf4ae9c4c81" target="_blank" rel="noopener noreferrer">
+            <div class="tile tile-spotify" id="spotify-tile">
+                <a class="tile-hit" href="https://open.spotify.com/user/31oiudlvrkpk7sxbfi5nhmyjqscu?si=6ccf1cf4ae9c4c81" target="_blank" rel="noopener noreferrer" aria-label="Открыть профиль Spotify hares1.ru"></a>
                 <span class="tile-mark" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="2.02 2.02 19.98 19.98"><path fill="rgb(30, 215, 96)" d="M12.01 2.019c-5.495 0-9.991 4.496-9.991 9.991c0 5.494 4.496 9.99 9.991 9.99c5.494 0 9.99-4.496 9.99-9.99c0-5.495-4.446-9.991-9.99-9.991zm4.595 14.436c-.199.299-.549.4-.85.201c-2.349-1.45-5.296-1.75-8.793-.951c-.348.102-.648-.148-.748-.449c-.101-.35.149-.648.45-.749c3.795-.85 7.093-.499 9.69 1.1c.35.149.4.548.251.848zm1.2-2.747c-.251.349-.7.499-1.051.249c-2.697-1.646-6.792-2.148-9.939-1.148c-.398.101-.85-.1-.949-.498c-.101-.402.1-.852.499-.952c3.646-1.098 8.143-.548 11.239 1.351c.3.149.45.648.201.998zm.099-2.799c-3.197-1.897-8.542-2.097-11.59-1.146a.938.938 0 0 1-1.148-.6a.937.937 0 0 1 .599-1.151c3.547-1.049 9.392-.85 13.089 1.351c.449.249.599.849.349 1.298c-.25.35-.849.498-1.299.248z"></path></svg>
                 </span>
                 <span class="tile-text">
                     <span class="tile-label">Spotify</span>
                     <span class="tile-name">hares1.ru</span>
+                    <span class="tile-meta">
+                        <span class="tile-meta-main tile-meta-stat" id="spotify-hours">Слушаю музыку</span>
+                        <span class="tile-meta-sub" id="spotify-period">каждый день</span>
+                    </span>
                 </span>
                 <span class="tile-arrow" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg>
                 </span>
-            </a>
+            </div>
 
             <a class="tile" href="https://github.com/hares1ru" target="_blank" rel="noopener noreferrer">
                 <span class="tile-mark" aria-hidden="true">
@@ -66,6 +71,10 @@
                 <span class="tile-text">
                     <span class="tile-label">GitHub</span>
                     <span class="tile-name">hares1.ru</span>
+                    <span class="tile-meta" id="github-meta" title="Последняя активность на GitHub">
+                        <span class="tile-meta-main" id="github-activity">push · hares1.ru</span>
+                        <span class="tile-meta-sub" id="github-when">2 дня назад</span>
+                    </span>
                 </span>
                 <span class="tile-arrow" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg>
@@ -79,6 +88,10 @@
                 <span class="tile-text">
                     <span class="tile-label">Discord</span>
                     <span class="tile-name">hares1.ru</span>
+                    <span class="tile-meta">
+                        <span class="tile-meta-main tile-meta-stat" id="spotify-hours">Есть вопросы?</span>
+                        <span class="tile-meta-sub" id="spotify-period">Задавайте здесь</span>
+                    </span>
                 </span>
                 <span class="tile-arrow" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg>
@@ -126,6 +139,26 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/spotify-stats.js"></script>
+
+<script type="application/json" id="tile-stats">
+{
+    "github": {
+        "user": "hares1ru",
+        "fallback": {
+            "type": "PushEvent",
+            "repo": "hares1ru/hares1.ru",
+            "ref": "main",
+            "at": "2026-12-12T18:28:04Z"
+        }
+    },
+    "spotify": {
+        "hours": null,
+        "until": ""
+    }
+}
+</script>
+
 <script>
 (function () {
     var audio = document.getElementById('music');
@@ -146,6 +179,103 @@
 
     var phrase = 'Разработчик-самоучка. Пишу код на чистом упрямстве, кофе и паре сотен открытых вкладок.';
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var statsEl = document.getElementById('tile-stats');
+    var ghActivity = document.getElementById('github-activity');
+    var ghWhen = document.getElementById('github-when');
+    var ghMeta = document.getElementById('github-meta');
+    var spotifyHours = document.getElementById('spotify-hours');
+    var spotifyPeriod = document.getElementById('spotify-period');
+    var spotifyTile = document.getElementById('spotify-tile');
+    var stats = null;
+
+    try {
+        stats = statsEl ? JSON.parse(statsEl.textContent) : null;
+    } catch (err) {
+        stats = null;
+    }
+
+    var ghKinds = {
+        PushEvent: 'push',
+        CreateEvent: 'новая ветка',
+        DeleteEvent: 'удаление ветки',
+        ReleaseEvent: 'релиз',
+        WatchEvent: 'звёздочка',
+        ForkEvent: 'форк',
+        IssuesEvent: 'issue',
+        IssueCommentEvent: 'комментарий',
+        PullRequestEvent: 'pull request',
+        PullRequestReviewEvent: 'ревью',
+        PublicEvent: 'открыл репозиторий'
+    };
+
+    function plural(n, one, few, many) {
+        var n10 = n % 10;
+        var n100 = n % 100;
+        if (n10 === 1 && n100 !== 11) return one;
+        if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+        return many;
+    }
+
+    function relTime(iso) {
+        var then = new Date(iso);
+        if (isNaN(then.getTime())) return '';
+        var mins = Math.floor(Math.max(0, Date.now() - then.getTime()) / 60000);
+        if (mins < 1) return 'только что';
+        if (mins < 60) return mins + ' ' + plural(mins, 'минуту', 'минуты', 'минут') + ' назад';
+        var hours = Math.floor(mins / 60);
+        if (hours < 24) return hours + ' ' + plural(hours, 'час', 'часа', 'часов') + ' назад';
+        var days = Math.floor(hours / 24);
+        if (days < 31) return days + ' ' + plural(days, 'день', 'дня', 'дней') + ' назад';
+        var months = Math.floor(days / 30.44);
+        if (months < 12) return months + ' ' + plural(months, 'месяц', 'месяца', 'месяцев') + ' назад';
+        var years = Math.floor(days / 365.25);
+        return years + ' ' + plural(years, 'год', 'года', 'лет') + ' назад';
+    }
+
+    function paintGithub(item) {
+        if (!item || !ghActivity) return;
+        var repo = String(item.repo || '').split('/').pop();
+        var kind = ghKinds[item.type] || 'активность';
+        ghActivity.textContent = repo ? kind + ' · ' + repo : kind;
+        if (ghWhen) ghWhen.textContent = relTime(item.at);
+        if (ghMeta) {
+            var parts = [kind];
+            if (repo) parts.push(repo);
+            if (item.ref) parts.push(item.ref);
+            ghMeta.title = 'Последняя активность: ' + parts.join(' · ');
+        }
+    }
+
+    function formatHours(value) {
+        return new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 }).format(value) + ' ч';
+    }
+
+
+    function loadGithub() {
+        if (!stats || !stats.github) return;
+        paintGithub(stats.github.fallback);
+        var user = stats.github.user;
+        if (!user || !window.fetch) return;
+        fetch('https://api.github.com/users/' + encodeURIComponent(user) + '/events/public?per_page=1', {
+            headers: { Accept: 'application/vnd.github+json' }
+        }).then(function (res) {
+            return res && res.ok ? res.json() : null;
+        }).then(function (list) {
+            if (!list || !list.length) return;
+            var ev = list[0];
+            paintGithub({
+                type: ev.type,
+                repo: ev.repo && ev.repo.name,
+                ref: ev.payload && ev.payload.ref,
+                at: ev.created_at
+            });
+        }).catch(function () {});
+    }
+
+    if (stats) {
+        loadGithub();
+    }
 
     function typeBio() {
         if (typed) return;
@@ -257,7 +387,7 @@
         } catch (err) {
             out = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
         }
-        clockEl.textContent = out;
+        if (clockEl) clockEl.textContent = out;
     }
 
     var themes = [
